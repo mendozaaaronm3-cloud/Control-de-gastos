@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Control Financiero V2</title>
+    <title>Control Financiero V2 - Nube</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -18,15 +18,15 @@
             <input type="number" id="amount" placeholder="Cantidad (Ej. 150)" inputmode="decimal">
             <input type="text" id="desc" placeholder="Descripción (Ej. Sándwich, Gasolina)">
             <div style="display: flex; gap: 10px;">
-                <button class="btn-ingreso" onclick="addTransaction('Ingreso')">+ Entró Dinero</button>
-                <button class="btn-gasto" onclick="addTransaction('Gasto')">- Gasté</button>
+                <button class="btn-ingreso" onclick="window.addTransaction('Ingreso')">+ Entró Dinero</button>
+                <button class="btn-gasto" onclick="window.addTransaction('Gasto')">- Gasté</button>
             </div>
         </div>
 
         <div class="section-box">
             <h4>Tus Gastos Fijos (Abril)</h4>
             <div id="fixedExpensesList"></div>
-            <button class="btn-reset" onclick="resetFixedExpenses()">Reiniciar mes (Restaurar pagos)</button>
+            <button class="btn-reset" onclick="window.resetFixedExpenses()">Reiniciar mes (Restaurar pagos)</button>
         </div>
 
         <div class="section-box">
@@ -35,6 +35,6 @@
         </div>
     </div>
 
-    <script src="app.js"></script>
+    <script type="module" src="app.js"></script>
 </body>
 </html>
