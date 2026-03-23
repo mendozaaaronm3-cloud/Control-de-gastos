@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Control Financiero V2</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="balance-card">
+            <div class="balance-title">TU LIQUIDEZ ACTUAL</div>
+            <div class="balance-amount" id="balanceDisplay">$0.00</div>
+        </div>
+
+        <div class="section-box">
+            <h4>Registrar Movimiento Libre</h4>
+            <input type="number" id="amount" placeholder="Cantidad (Ej. 150)" inputmode="decimal">
+            <input type="text" id="desc" placeholder="Descripción (Ej. Sándwich, Gasolina)">
+            <div style="display: flex; gap: 10px;">
+                <button class="btn-ingreso" onclick="addTransaction('Ingreso')">+ Entró Dinero</button>
+                <button class="btn-gasto" onclick="addTransaction('Gasto')">- Gasté</button>
+            </div>
+        </div>
+
+        <div class="section-box">
+            <h4>Tus Gastos Fijos (Abril)</h4>
+            <div id="fixedExpensesList"></div>
+            <button class="btn-reset" onclick="resetFixedExpenses()">Reiniciar mes (Restaurar pagos)</button>
+        </div>
+
+        <div class="section-box">
+            <h4>Historial de Movimientos</h4>
+            <ul class="history-list" id="historyList"></ul>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
