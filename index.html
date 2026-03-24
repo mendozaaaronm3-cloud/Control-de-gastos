@@ -3,18 +3,38 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Control Financiero V2 - Nube</title>
+    <title>Control Aaron V3 Pro</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
     <div class="container">
-        <div class="balance-card">
-            <div class="balance-title">TU LIQUIDEZ ACTUAL</div>
-            <div class="balance-amount" id="balanceDisplay">$0.00</div>
+        <div style="display: flex; gap: 10px; margin-bottom: 20px; flex-wrap: wrap;">
+            
+            <div class="balance-card card-banorte" style="flex: 1; min-width: 100px;">
+                <div class="balance-title">Banorte Debito</div>
+                <div class="balance-amount" id="balanceDisplay">$0.00</div>
+            </div>
+
+            <div class="balance-card card-nu" style="flex: 1; min-width: 100px;">
+                <div class="balance-title">Nu credito</div>
+                <div class="balance-amount debt-amount" id="cc1Display">$0.00</div>
+            </div>
+
+            <div class="balance-card card-bbva" style="flex: 1; min-width: 100px;">
+                <div class="balance-title">bbva credito</div>
+                <div class="balance-amount debt-amount" id="cc2Display">$0.00</div>
+            </div>
         </div>
 
         <div class="section-box">
-            <h4>Registrar Movimiento Libre</h4>
+            <h4>Registrar Movimiento</h4>
+            
+            <select id="accountSelect" style="width: 100%; padding: 10px; margin-bottom: 10px; border-radius: 5px; border: 1px solid #ccc; font-size: 16px;">
+                <option value="Debito">💳 Pagué con: Banorte Debito</option>
+                <option value="TDC1">💳 Pagué con: Nu credito</option>
+                <option value="TDC2">💳 Pagué con: bbva credito</option>
+            </select>
+
             <input type="number" id="amount" placeholder="Cantidad (Ej. 150)" inputmode="decimal">
             <input type="text" id="desc" placeholder="Descripción (Ej. Sándwich, Gasolina)">
             <div style="display: flex; gap: 10px;">
@@ -24,9 +44,12 @@
         </div>
 
         <div class="section-box">
-            <h4>Tus Gastos Fijos (Abril)</h4>
+            <h4>Tus Gastos Fijos y Tarjetas</h4>
+            
+            <div id="ccPaymentsList" style="margin-bottom: 15px;"></div>
+            
             <div id="fixedExpensesList"></div>
-            <button class="btn-reset" onclick="window.resetFixedExpenses()">Reiniciar mes (Restaurar pagos)</button>
+            <button class="btn-reset" onclick="window.resetFixedExpenses()">Reiniciar mes (Restaurar pagos fijos)</button>
         </div>
 
         <div class="section-box">

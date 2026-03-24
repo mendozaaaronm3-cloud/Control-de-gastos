@@ -1,76 +1,140 @@
-body { 
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; 
-    background-color: #121212; 
-    color: #ffffff;
-    margin: 0; 
-    padding: 15px; 
+:root {
+    --bg-color: #121212;
+    --text-color: #e0e0e0;
+    --nu-purple: #8140c2;
+    --bbva-blue: #1c4b9b;
+    --banorte-black: #000000;
+    --positive: #00e676;
+    --negative: #ff5252;
 }
-.container { 
-    max-width: 450px; 
-    margin: 0 auto; 
-    background: #1e1e1e; 
-    padding: 20px; 
-    border-radius: 15px; 
-    box-shadow: 0 4px 15px rgba(0,0,0,0.5); 
-}
-h2, h3, h4 { text-align: center; font-weight: 600; margin-top: 0; }
-.section-box h4 { margin: 0 0 15px 0; border-bottom: 1px solid #444; padding-bottom: 8px; }
 
-.balance-card {
-    background: linear-gradient(135deg, #1f4037, #99f2c8); 
-    color: #000;
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    font-family: sans-serif;
+    margin: 0;
     padding: 20px;
-    border-radius: 12px;
-    text-align: center;
-    margin-bottom: 20px;
-    box-shadow: 0 4px 10px rgba(153, 242, 200, 0.2);
 }
-.balance-title { font-size: 14px; font-weight: bold; opacity: 0.8; }
-.balance-amount { font-size: 36px; font-weight: 800; margin: 5px 0 0 0; }
 
-.section-box {
-    background: #2c2c2c;
+.container {
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+/* ESTILO MINIMALISTA DE TARJETAS */
+.balance-card {
+    border-radius: 15px;
     padding: 15px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+}
+
+.balance-title {
+    font-size: 0.8em;
+    opacity: 0.8;
+    margin-bottom: 5px;
+    text-transform: uppercase;
+}
+
+.balance-amount {
+    font-size: 1.4em;
+    font-weight: bold;
+}
+
+.debt-amount {
+    color: #e0e0e0;
+}
+
+/* COLORES MINIMALISTAS DISTINTIVOS */
+.card-banorte {
+    background: linear-gradient(135deg, var(--banorte-black) 0%, #202020 100%);
+    border-top: 3px solid #bda36e; /* Distintivo oro de Banorte */
+}
+
+.card-nu {
+    background: linear-gradient(135deg, var(--nu-purple) 0%, #5e35b1 100%);
+}
+
+.card-bbva {
+    background: linear-gradient(135deg, var(--bbva-blue) 0%, #0c2d66 100%);
+    border-top: 3px solid #ffcc00; /* Distintivo amarillo de BBVA */
+}
+
+/* OTROS ELEMENTOS Y CAJAS */
+.section-box {
+    background-color: #1e1e1e;
     border-radius: 10px;
+    padding: 15px;
     margin-bottom: 20px;
 }
 
-input, select, button { 
-    width: 100%; 
-    padding: 12px; 
-    margin-bottom: 10px; 
-    border-radius: 8px; 
-    border: 1px solid #444; 
-    background: #383838;
-    color: white;
-    box-sizing: border-box; 
-    font-size: 15px;
+input, select {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 10px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+    font-size: 16px;
+    background-color: #2c2c2c;
+    color: var(--text-color);
+    box-sizing: border-box;
 }
-.btn-ingreso { background-color: #03dac6; color: #000; font-weight: bold; border: none; cursor: pointer; }
-.btn-gasto { background-color: #cf6679; color: #000; font-weight: bold; border: none; cursor: pointer; }
-.btn-reset { background: transparent; border: 1px solid #666; color: #aaa; margin-top: 10px; cursor: pointer; }
 
+button {
+    padding: 10px;
+    border-radius: 5px;
+    border: none;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* BOTONES PRINCIPALES GRANDES */
+.btn-ingreso { background-color: var(--positive); color: #000; flex: 1; }
+.btn-gasto { background-color: var(--negative); color: #000; flex: 1; }
+.btn-reset { background-color: #444; color: var(--text-color); width: 100%; margin-top: 15px;}
+
+/* LISTA DE GASTOS FIJOS */
 .fixed-item {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    background: #383838;
     padding: 10px;
-    border-radius: 8px;
-    margin-bottom: 8px;
-    font-size: 14px;
+    border-bottom: 1px solid #333;
 }
-.fixed-item button {
-    width: auto; margin: 0; padding: 6px 12px; font-size: 12px;
-    background-color: #bb86fc; color: #000;
-}
-.fixed-item.paid { opacity: 0.5; text-decoration: line-through; }
-.fixed-item.paid button { display: none; }
 
-.history-list { list-style: none; padding: 0; margin: 0; font-size: 14px; }
-.history-item { 
-    display: flex; justify-content: space-between; 
-    padding: 12px 0; border-bottom: 1px solid #333; 
+.fixed-item.paid { 
+    opacity: 0.4; 
+    text-decoration: line-through; 
 }
-.negative { color: #cf6679; }
-.positive { color: #03dac6; }
+
+/* --- EL ARREGLO PARA LOS BOTONES PEQUEÑOS --- */
+.fixed-item button {
+    padding: 6px 12px;
+    width: auto;
+    font-size: 0.85em;
+    font-weight: normal;
+    margin-left: 10px;
+    color: white; 
+}
+
+/* Color por defecto para los botones de pagar recibos normales */
+#fixedExpensesList .fixed-item button {
+    background-color: #444;
+}
+
+/* HISTORIAL */
+.history-list { list-style: none; padding: 0; margin: 0; }
+.history-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 0;
+    border-bottom: 1px solid #333;
+}
+.positive { color: var(--positive); }
+.negative { color: var(--negative); }
+.acct-badge { 
+    font-size: 0.8em; 
+    padding: 2px 5px; 
+    border-radius: 3px; 
+    background-color: #333; 
+    margin-right: 5px;
+}
